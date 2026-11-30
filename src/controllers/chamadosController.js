@@ -74,7 +74,7 @@ export async function atualizarChamado(req, res) {
 }
 
 // DELETE /api/chamados/:id
-export async function excluir(req, res) {
+export async function deletarChamado(req, res) {
   const id = lerId(req.params.id);
   await buscarOuFalhar(id);
   await prisma.chamado.delete({ where: { id } });
