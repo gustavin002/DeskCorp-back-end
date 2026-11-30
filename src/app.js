@@ -3,6 +3,7 @@ import { ErroApi } from './erros.js';
 import express from 'express';
 import chamadosRoutes from './routes/chamadosRoutes.js';
 import categoriasRoutes from './routes/categoriasRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 const app = express();
 
@@ -30,7 +31,11 @@ app.get('/', (req, res) => {
 // Todas as rotas de chamados começam com /api/chamados
 app.use('/api/chamados', chamadosRoutes);
 
+// Todas as rotas de categorias começam com /api/categorias
 app.use('/api/categorias', categoriasRoutes);
+
+// Todas as rotas de autenticação começam com /api/auth
+app.use('/api/auth', authRoutes);
 
 // Qualquer rota que não existe: 404 em JSON
 app.use((req, res) => {
