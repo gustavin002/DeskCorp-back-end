@@ -1,6 +1,10 @@
 import { categorias } from "../data/categorias.js";
+import { prisma } from '../lib/prisma.js';
+import { ErroApi } from '../erros.js';
+
 // GET
-export function listarCategorias(req, res) {
+export async function listarCategorias(req, res) {
+  const categorias = await prisma.categoria.findMany({ orderBy: { nome: 'asc' } });
   res.json(categorias);
 }
 
@@ -15,20 +19,14 @@ export function buscarCategoriaPorId(req, res) {
   return res.json(categoria);
 }
 
-export function criarCategoria(req, res) {
-  const { nome } = req.body;
-
-  if (!nome) {
-    return res.status(400).json({ erro: "Campo 'nome' é obrigatório" });
+export async function criarCategoria(req, res) {
+  const { nome } = req.body ?? {};
+  if (typeof nome !== 'string' || nome.trim() === '') {
+    throw new ErroApi(400, 'Dados inválidos', ['nome é obrigatório e precisa ser um texto']);
   }
-
-  const novaCategoria = {
-    id: categorias.length + 1,
-    nome,
-  };
-
-  categorias.push(novaCategoria);
-  return res.status(201).json(novaCategoria);
+  // nome repetido: o banco recusa (@unique) e o app.js responde 409
+  const nova = await prisma.categoria.create({ data: { nome: nome.trim() } });
+  res.status(201).json(nova);
 }
 
 export function atualizarCategoria(req, res) {
