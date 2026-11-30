@@ -1,4 +1,3 @@
-import { categorias } from "../data/categorias.js";
 import { prisma } from '../lib/prisma.js';
 import { ErroApi } from '../erros.js';
 
