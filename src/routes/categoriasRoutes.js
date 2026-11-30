@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {
-  ListarCategorias,
-  BuscarCategoriaPorId,
+  listarCategorias,
+  buscarCategoriaPorId,
   criarCategoria,
   atualizarCategoria,
   deletarCategoria,
@@ -9,8 +9,8 @@ import {
 
 const router = Router();
 
-router.get("/categorias", ListarCategorias);
-router.get("/categorias/:id", BuscarCategoriaPorId);
+router.get("/categorias", listarCategorias);
+router.get("/categorias/:id", buscarCategoriaPorId);
 router.post("/categorias", criarCategoria);
 router.put("/categorias/:id", atualizarCategoria);
 router.delete("/categorias/:id", deletarCategoria);
