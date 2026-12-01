@@ -5,7 +5,7 @@ import {
   criarUsuario,
   atualizarUsuario,
   deletarUsuario,
-} from "../controllers/chamadosController.js";
+} from "../controllers/usuariosController.js";
 
 const router = Router();
 router.get("/usuarios", listarUsuarios);

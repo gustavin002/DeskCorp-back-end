@@ -16,6 +16,5 @@ router.get("/:id", buscarChamadoPorId);
 router.post("/", autenticar, criarChamado);
 router.put("/:id", autenticar, atualizarChamado);
 router.delete("/:id", autenticar, deletarChamado);
-router.patch('/:id/status', autenticar, alterarStatus); // extensão opcional
 
 export default router;

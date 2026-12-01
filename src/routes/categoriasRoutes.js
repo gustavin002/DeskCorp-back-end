@@ -14,7 +14,7 @@ const router = Router();
 router.get("/categorias", listarCategorias);
 router.get("/categorias/:id", buscarCategoriaPorId);
 router.post("/categorias", autenticar, criarCategoria);
-router.put("/categorias/:id", atualizarCategoria);
-router.delete("/categorias/:id", deletarCategoria);
+router.put("/categorias/:id", autenticar, atualizarCategoria);
+router.delete("/categorias/:id", autenticar, deletarCategoria);
 
 export default router;

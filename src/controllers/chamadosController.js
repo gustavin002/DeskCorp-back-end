@@ -80,17 +80,3 @@ export async function deletarChamado(req, res) {
   await prisma.chamado.delete({ where: { id } });
   res.status(204).send();
 }
-
-// Extensão opcional · PATCH /api/chamados/:id/status
-const STATUS_VALIDOS = ['aberto', 'em_andamento', 'resolvido', 'fechado'];
-
-export async function alterarStatus(req, res) {
-  const id = lerId(req.params.id);
-  await buscarOuFalhar(id);
-  const { status } = req.body ?? {};
-  if (!STATUS_VALIDOS.includes(status)) {
-    throw new ErroApi(400, 'Dados inválidos', [`status precisa ser: ${STATUS_VALIDOS.join(', ')}`]);
-  }
-  const atualizado = await prisma.chamado.update({ where: { id }, data: { status }, include: incluir });
-  res.json(atualizado);
-}
