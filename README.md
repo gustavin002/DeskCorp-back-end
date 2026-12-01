@@ -1,37 +1,69 @@
-# Nome do sistema
+# API · Help Desk Corporativo
 
-> Uma frase: o que o sistema resolve e para quem.
+Sistema de chamados de suporte de TI para empresas: quem tem um problema abre um chamado, um técnico assume, os dois conversam até resolver.
 
-API REST do projeto final do Curso Técnico em Desenvolvimento de Sistemas (SENAI).
+Projeto final do Curso Técnico em Desenvolvimento de Sistemas · SENAI.
 
-## Funcionalidades
-
-- [x] Listar e detalhar chamados
-- [ ] Cadastrar, alterar e excluir
-- [ ] Banco de dados PostgreSQL
-- [ ] Login e permissões
-- [ ] Publicada na nuvem
+**API publicada:** https://deskcorp.onrender.com
 
 ## Tecnologias
 
-Node.js · Express · PostgreSQL · Prisma
+Node.js 24 · Express 5 · PostgreSQL (Neon) · Prisma 7 · bcryptjs · JSON Web Token · Render
 
-## Como rodar
+## Banco de dados
 
-npm install
-cp .env.example .env
-npm run dev
+| Tabela | Campos |
+|---|---|
+| usuarios | id, nome, email (único), senhaHash, criadoEm |
+| categorias | id, nome (único) |
+| chamados | id, titulo, descricao, prioridade, status, categoriaId, criadoEm |
+
+Cada item de `categorias` tem vários `chamados` (relacionamento 1:N pela chave estrangeira `categoriaId`).
 
 ## Rotas
 
-| Método | Rota    | Descrição     |
-| ------ | ------- | ------------- |
-| GET    | /health | status da API |
+| Método | Rota | Login | Status |
+|---|---|---|---|
+| POST | /api/auth/cadastro | não | 201, 400, 409 |
+| POST | /api/auth/login | não | 200, 400, 401 |
+| GET | /api/auth/me | sim | 200, 401 |
+| GET | /api/categorias | não | 200 |
+| POST | /api/categorias | sim | 201, 400, 401, 409 |
+| GET | /api/chamados | não | 200 |
+| GET | /api/chamados/:id | não | 200, 400, 404 |
+| POST | /api/chamados | sim | 201, 400, 401 |
+| PUT | /api/chamados/:id | sim | 200, 400, 401, 404 |
+| DELETE | /api/chamados/:id | sim | 204, 400, 401, 404 |
 
-## Roadmap
+Rotas com login exigem o cabeçalho `Authorization: Bearer <token>`, com o token devolvido pelo login.
 
-- Minha personalização: …
+Exemplo de cadastro (`POST /api/chamados`):
 
-## Autor
+```json
+{
+  "titulo": "Teclado sem resposta",
+  "descricao": "Teclado da recepção não digita.",
+  "prioridade": "media",
+  "categoriaId": 1
+}
+```
 
-Gustavo Maia da Silva · LinkedIn: linkedin.com/in/gustavo-maia-da-silva · GitHub: github.com/gustavin002
+## Formato dos erros
+
+Todo erro responde `{ "erro": "mensagem" }`. Erros de dados (400) trazem também `"detalhes": [ ... ]`.
+400 dados inválidos · 401 sem login ou token inválido · 404 não encontrado · 409 valor repetido.
+
+## Como rodar no computador ou no codespace
+
+```bash
+npm install
+cp .env.example .env        # preencha DATABASE_URL e JWT_SECRET
+npx prisma generate
+npx prisma migrate dev
+npm run seed
+npm run dev
+```
+
+## Testes
+
+Coleção do Postman em `postman/`: importe, troque `baseUrl` e rode a coleção inteira (o login guarda o token sozinho).
