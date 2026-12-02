@@ -6,15 +6,14 @@ import {
   atualizarCategoria,
   deletarCategoria,
 } from "../controllers/categoriasController.js";
-
-import { autenticar } from '../middlewares/autenticar.js';
+import { autenticar } from "../middlewares/autenticar.js";
 
 const router = Router();
 
-router.get("/categorias", listarCategorias);
-router.get("/categorias/:id", buscarCategoriaPorId);
-router.post("/categorias", autenticar, criarCategoria);
-router.put("/categorias/:id", autenticar, atualizarCategoria);
-router.delete("/categorias/:id", autenticar, deletarCategoria);
+router.get("/", listarCategorias);
+router.get("/:id", buscarCategoriaPorId);
+router.post("/", autenticar, criarCategoria);
+router.put("/:id", autenticar, atualizarCategoria);
+router.delete("/:id", autenticar, deletarCategoria);
 
 export default router;
