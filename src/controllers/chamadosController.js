@@ -3,8 +3,11 @@ import { prisma } from '../lib/prisma.js';
 import { ErroApi } from '../erros.js';
 import { validarChamado, lerId } from '../validacao/chamadoValidacao.js';
 
-// traz os dados da categoria junto com cada item
-const incluir = { categoria: true };
+// traz os dados da categoria e de quem abriu junto com cada item
+const incluir = {
+  categoria: true,
+  usuario: { select: { id: true, nome: true } },
+};
 
 async function buscarOuFalhar(id) {
   const chamado = await prisma.chamado.findUnique({ where: { id }, include: incluir });
@@ -46,6 +49,7 @@ export async function criarChamado(req, res) {
       prioridade: dados.prioridade,
       status: dados.status,
       categoriaId: dados.categoriaId,
+      usuarioId: req.usuario.id,
     },
     include: incluir,
   });

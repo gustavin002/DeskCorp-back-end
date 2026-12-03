@@ -7,11 +7,12 @@ datasource db {
 }
 
 model Usuario {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   nome      String
-  email     String   @unique
+  email     String    @unique
   senhaHash String
-  criadoEm  DateTime @default(now())
+  criadoEm  DateTime  @default(now())
+  chamados  Chamado[]
 
   @@map("usuarios")
 }
@@ -32,6 +33,8 @@ model Chamado {
   status      String    @default("aberto")
   categoriaId Int
   categoria   Categoria @relation(fields: [categoriaId], references: [id])
+  usuarioId   Int?
+  usuario     Usuario?  @relation(fields: [usuarioId], references: [id])
   criadoEm    DateTime  @default(now())
 
   @@map("chamados")
