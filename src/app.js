@@ -9,7 +9,17 @@ import { ErroApi } from './erros.js';
 const app = express();
 
 // Libera o front-end (outro endereço) para chamar a API
-app.use(cors());
+const FRONTEND_URL = (
+  process.env.FRONTEND_URL || 'https://desk-corp-front-end.vercel.app'
+).replace(/\/$/, '');
+
+app.use(
+  cors({
+    origin: FRONTEND_URL,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
+);
 // Permite receber JSON no corpo das requisições (req.body)
 app.use(express.json());
 
@@ -26,7 +36,10 @@ app.get('/', (req, res) => {
       'POST /api/auth/login',
       'GET /api/auth/me',
       'GET /api/categorias',
+      'GET /api/categorias/:id',
       'POST /api/categorias',
+      'PUT /api/categorias/:id',
+      'DELETE /api/categorias/:id',
       'GET /api/chamados',
       'GET /api/chamados/:id',
       'POST /api/chamados',
